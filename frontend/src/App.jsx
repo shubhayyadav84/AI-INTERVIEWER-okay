@@ -8,6 +8,7 @@ import InterviewPage from './pages/interviewpage'
 import HistoryPage from './pages/history'
 import PricingPage from './pages/pricing'
 import axios from 'axios'
+import { defaultWakeupManager } from './utils/serviceWakeup'
 
 // Empty in production: frontend + API share the same host on Vercel
 // Empty = same origin (Vercel) or Vite proxy to backend in dev
@@ -17,6 +18,10 @@ function App() {
   const { user, loading, theme } = useSelector((state) => state.user)
   const dispatch = useDispatch()
   const navigate = useNavigate()
+
+  useEffect(() => {
+    return defaultWakeupManager.mount();
+  }, []);
 
   useEffect(() => {
     if (theme === "dark") {
